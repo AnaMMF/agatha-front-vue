@@ -44,6 +44,11 @@
         </li>
       </ul>
     </div>
+    <div class="mt-auto pt-6 border-t border-blue-500">
+        <button @click="logout" class="w-full bg-red-500 hover:bg-red-600 py-2 rounded mt-3">
+          Cerrar sesión
+        </button>
+      </div>
   </aside>
 </template>
 

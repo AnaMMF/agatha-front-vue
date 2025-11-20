@@ -1,28 +1,24 @@
-<template>
-  <div class="min-h-screen flex bg-gray-50 text-gray-900">
-    <!-- Sidebar solo visible en rutas distintas a login o dashboard -->
-    <Sidebar v-if="showSidebar" />
-
-    <!-- Contenido principal -->
-    <div class="flex-1">
-      <nav class="p-4 bg-blue-600 text-white">
-        <h1 class="text-lg font-semibold">Agatha Front</h1>
-      </nav>
-
-      <main class="p-4">
-        <RouterView />
-      </main>
-    </div>
-  </div>
-</template>
-
 <script setup>
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
-import Sidebar from '@/components/Sidebar.vue'
+import { useRoute } from "vue-router"
+import MainLayout from "@/views/MainLayout.vue"
 
 const route = useRoute()
 
-//ocultar el sidebar en login y dashboard
-const showSidebar = computed(() => !['/login', '/dashboard'].includes(route.path))
+const noLayoutRoutes = ["/login"]
+
+const useLayout = () => !noLayoutRoutes.includes(route.path)
 </script>
+
+<template>
+  <div class="min-h-screen bg-gray-900 text-gray-100">
+
+    <!--si no es login usa el layout-->
+    <MainLayout v-if="useLayout()">
+      <RouterView />
+    </MainLayout>
+
+    <!--si es login solo carga la vista ensi-->
+    <RouterView v-else />
+    
+  </div>
+</template>

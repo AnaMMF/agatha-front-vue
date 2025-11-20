@@ -3,7 +3,6 @@ import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { createStory, getRandomPrompts } from '@/services/api'
-import MainLayout from '@/views/MainLayout.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -74,7 +73,7 @@ async function submitStory() {
 </script>
 
 <template>
-  <MainLayout>
+ 
     <div class="max-w-3xl mx-auto bg-white shadow p-8 rounded-lg">
       <h1 class="text-2xl font-bold mb-6 text-center text-blue-700">Crear Nueva Historia</h1>
 
@@ -150,5 +149,5 @@ async function submitStory() {
         {{ message }}
       </p>
     </div>
-  </MainLayout>
+  
 </template>

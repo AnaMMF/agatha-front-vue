@@ -15,8 +15,7 @@ const loading = ref(true)
 
 onMounted(async () => {
   message.value = ""
-  const token = route.params.storyToken
-  await storiesStore.fetchStory(token)
+  await storiesStore.fetchStory(route.params.storyToken)
   story.value = storiesStore.currentStory
   loading.value = false
 })
@@ -45,98 +44,113 @@ async function saveChanges() {
       message.value = 'Historia actualizada con éxito.'
       editing.value = false
     } else {
-      message.value = 'Error: ' + (res.message || 'Error al actualizar.')
+      message.value = res.message || 'Error al actualizar.'
     }
-
   } catch (err) {
-    console.error("Error desde API:", err)
-
-    // mostrar error 422 del backend
-    if (err.response && err.response.data && err.response.data.message) {
-      message.value = "Error: " + err.response.data.message
-    } else {
-      message.value = "Error al actualizar."
-    }
+    message.value = err.response?.data?.message || 'Error al actualizar.'
   }
 }
-
 
 async function deleteStory() {
   if (confirm('¿Seguro que quieres eliminar esta historia?')) {
     const res = await storiesStore.deleteStory(story.value.Token)
-    if (res.success) {
-      router.push('/stories')
-    } else {
-      message.value = 'Error al eliminar la historia.'
-    }
+    if (res.success) router.push('/stories')
+    else message.value = 'Error al eliminar la historia.'
   }
 }
 </script>
 
 <template>
   <MainLayout>
-    <div class="max-w-4xl mx-auto mt-10 bg-white shadow p-8 rounded-lg">
+    <div class="max-w-4xl mx-auto mt-10 bg-gray-800 border border-gray-700 text-white shadow rounded-xl p-8">
 
-      <div v-if="loading" class="text-center text-gray-500 py-10 animate-pulse">
+      <div v-if="loading" class="text-center text-gray-400 py-10">
         Cargando historia...
       </div>
 
       <div v-else-if="story">
+
+        <!-- Vista normal -->
         <div v-if="!editing">
-          <div class="flex justify-between items-center mb-4">
-            <h1 class="text-3xl font-bold text-blue-700">{{ story.Title }}</h1>
+          <div class="flex justify-between items-start mb-6">
+
+            <h1 class="text-3xl font-bold text-indigo-300">
+              {{ story.Title }}
+            </h1>
 
             <div class="space-x-3">
-              <button @click="editing = true" class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">
-                ✏️ Editar
+              <button
+                @click="editing = true"
+                class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-700 text-white"
+              >
+                Editar
               </button>
 
-              <button @click="deleteStory" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
-                🗑️ Eliminar
+              <button
+                @click="deleteStory"
+                class="px-4 py-2 rounded bg-red-600 hover:bg-red-700 text-white"
+              >
+                Eliminar
               </button>
             </div>
           </div>
 
-          <p class="text-gray-600 mb-4">
-            <strong>Palabra:</strong> {{ story.Word }} |
-            <strong>Lugar:</strong> {{ story.Place }}
+          <p class="text-sm text-gray-400 mb-4">
+            <span class="text-gray-300">Palabra:</span> {{ story.Word }} &nbsp;|&nbsp;
+            <span class="text-gray-300">Lugar:</span> {{ story.Place }}
           </p>
 
-          <p class="whitespace-pre-line text-gray-800 leading-relaxed mb-6">
+          <p class="whitespace-pre-line leading-relaxed text-gray-200 mb-8">
             {{ story.Content }}
           </p>
 
-          <p class="text-xs text-gray-400">
-            Creado: {{ story.created_at ?? '—' }} —
-            Actualizado: {{ story.updated_at ?? '—' }}
+          <p class="text-xs text-gray-500">
+            Creado: {{ story.created_at ?? '—' }} — Actualizado: {{ story.updated_at ?? '—' }}
           </p>
         </div>
 
-        <!-- MODO EDICIÓN -->
+        <!-- Modo edición -->
         <div v-else>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Título</label>
-          <input v-model="story.Title" class="border rounded-lg p-3 w-full mb-3" />
+          <label class="block text-sm font-medium text-gray-300">Título</label>
+          <input
+            v-model="story.Title"
+            class="w-full p-3 rounded bg-gray-700 border border-gray-600 text-white mt-1 mb-4"
+          />
 
-          <label class="block text-sm font-medium text-gray-700 mb-1">Contenido</label>
-          <textarea v-model="story.Content" rows="10" class="border rounded-lg p-3 w-full"></textarea>
+          <label class="block text-sm font-medium text-gray-300">Contenido</label>
+          <textarea
+            v-model="story.Content"
+            rows="10"
+            class="w-full p-3 rounded bg-gray-700 border border-gray-600 text-white mt-1"
+          ></textarea>
 
-          <div class="flex justify-end mt-4 space-x-3">
-            <button @click="saveChanges" class="bg-green-600 text-white px-5 py-2 rounded">
-              💾 Guardar
+          <div class="flex justify-end space-x-3 mt-6">
+            <button
+              @click="saveChanges"
+              class="px-5 py-2 rounded bg-green-600 hover:bg-green-700 text-white"
+            >
+              Guardar
             </button>
-            <button @click="editing = false" class="bg-gray-400 text-white px-5 py-2 rounded">
+
+            <button
+              @click="editing = false"
+              class="px-5 py-2 rounded bg-gray-600 hover:bg-gray-700 text-white"
+            >
               Cancelar
             </button>
           </div>
         </div>
 
-        <p v-if="message" class="mt-4 text-center font-medium"
-          :class="message.includes('éxito') ? 'text-green-600' : 'text-red-500'">
+        <p
+          v-if="message"
+          class="mt-6 text-center font-medium"
+          :class="message.includes('éxito') ? 'text-green-400' : 'text-red-400'"
+        >
           {{ message }}
         </p>
       </div>
 
-      <div v-else class="text-center text-gray-500 py-10">
+      <div v-else class="text-center text-gray-400 py-10">
         No se encontró la historia.
       </div>
 
