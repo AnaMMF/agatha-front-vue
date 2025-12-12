@@ -9,7 +9,7 @@
           <!-- Branding -->
           <div class="flex items-center gap-3">
             <img
-              src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+              src="/agatha_books_logo.svg"
               class="size-8"
             />
             <span class="font-bold text-xl">Agatha</span>
@@ -46,9 +46,8 @@
             </div>
           </div>
 
-          <!-- User + Logout -->
+          <!-- Logout -->
           <div class="hidden md:flex items-center gap-4">
-            <span class="text-gray-300">{{ user?.name }}</span>
 
             <button
               @click="logout"

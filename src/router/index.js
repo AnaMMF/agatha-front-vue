@@ -16,6 +16,12 @@ const routes = [
     meta: { requiresGuest: true },
   },
   {
+    path: '/register',
+    name: 'register',
+    component: () => import('@/views/RegisterView.vue'),
+    meta: { requiresGuest: true },
+  },
+  {
     path: '/dashboard',
     name: 'dashboard',
     component: DashboardView,

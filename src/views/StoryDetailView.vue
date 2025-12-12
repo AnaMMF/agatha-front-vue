@@ -35,6 +35,8 @@ async function saveChanges() {
     user_id: story.value.UserId,
     word: story.value.Word,
     place: story.value.Place,
+    created_at: story.value.Created,
+    updated_at: story.value.Updated,
   }
 
   try {
@@ -58,10 +60,18 @@ async function deleteStory() {
     else message.value = 'Error al eliminar la historia.'
   }
 }
+
+function formatDate(dateString) {
+  return new Date(dateString).toLocaleDateString('es-ES', {
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric'
+  })
+}
+
 </script>
 
 <template>
-  <MainLayout>
     <div class="max-w-4xl mx-auto mt-10 bg-gray-800 border border-gray-700 text-white shadow rounded-xl p-8">
 
       <div v-if="loading" class="text-center text-gray-400 py-10">
@@ -105,7 +115,7 @@ async function deleteStory() {
           </p>
 
           <p class="text-xs text-gray-500">
-            Creado: {{ story.created_at ?? '—' }} — Actualizado: {{ story.updated_at ?? '—' }}
+            Creado: {{ formatDate(story.Created) ?? '—' }} — Actualizado: {{ formatDate(story.Updated) ?? '—' }}
           </p>
         </div>
 
@@ -155,5 +165,5 @@ async function deleteStory() {
       </div>
 
     </div>
-  </MainLayout>
+  
 </template>

@@ -59,15 +59,20 @@ export const useAuthStore = defineStore('auth', {
     },
 
     //actualiza datos del usuario
-    async updateUserInfo(data) {
+    async updateUserInfo(payload) {
       try {
-        const res = await updateUser(data)
-        if (res.success) {
-          this.user = res.user
+        const res = await updateUser(payload)
+        this.user = res.user
+        return {
+          success: true,
+          user: res.user
         }
-        return res
       } catch (err) {
-        console.error('Error al actualizar usuario:', err)
+        return {
+          success: false,
+          message: err.response?.data?.message || 'Error al actualizar usuario',
+          errors: err.response?.data?.errors || null
+        }
       }
     },
 

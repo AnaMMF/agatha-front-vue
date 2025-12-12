@@ -28,6 +28,11 @@ export const login = async (email, password) => {
   return res.data
 }
 
+export const register = async (payload) => {
+  const res = await api.post('/register', payload)
+  return res.data
+}
+
 export const getUser = async () => {
   const res = await api.get('/user')
   return res.data

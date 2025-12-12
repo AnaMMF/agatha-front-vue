@@ -74,23 +74,23 @@ async function submitStory() {
 
 <template>
  
-    <div class="max-w-3xl mx-auto bg-white shadow p-8 rounded-lg">
-      <h1 class="text-2xl font-bold mb-6 text-center text-blue-700">Crear Nueva Historia</h1>
+    <div class="max-w-3xl mx-auto bg-gray-800 p-8 rounded-xl shadow-xl boeder-gray-700">
+      <h1 class="text-2xl font-bold mb-6 text-center text-white">Crear Nueva Historia</h1>
 
       <form @submit.prevent="submitStory" class="space-y-4">
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Título</label>
+          <label class="block text-sm font-medium text-gray-300 mb-1">Título</label>
           <input
             v-model="form.title"
             type="text"
-            class="border rounded-lg p-3 w-full focus:ring-2 focus:ring-blue-500"
+            class=" rounded-lg p-3 w-full bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-indigo-500"
             placeholder="Título de tu historia"
           />
         </div>
 
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Palabra aleatoria</label>
+            <label class="block text-sm font-medium text-gray-300 mb-1">Palabra aleatoria</label>
 
             <div v-if="isLoadingPrompts" class="text-gray-400 italic py-3">
               Generando palabra...
@@ -101,12 +101,12 @@ async function submitStory() {
               v-model="form.word"
               type="text"
               readonly
-              class="border rounded-lg p-3 w-full bg-gray-100"
+              class="rounded-lg p-3 w-full  bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Lugar aleatorio</label>
+            <label class="block text-sm font-medium text-gray-300 mb-1">Lugar aleatorio</label>
 
             <div v-if="isLoadingPrompts" class="text-gray-400 italic py-3">
               Generando lugar...
@@ -117,17 +117,17 @@ async function submitStory() {
               v-model="form.place"
               type="text"
               readonly
-              class="border rounded-lg p-3 w-full bg-gray-100"
+              class="rounded-lg p-3 w-full  bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-indigo-500"
             />
           </div>
         </div>
 
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Contenido</label>
+          <label class="block text-sm font-medium text-gray-300 mb-1">Contenido</label>
           <textarea
             v-model="form.content"
             rows="8"
-            class="border rounded-lg p-3 w-full focus:ring-2 focus:ring-blue-500"
+            class=" rounded-lg p-3 w-full bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-indigo-500"
             placeholder="Escribe aquí tu historia..."
           ></textarea>
         </div>
