@@ -57,7 +57,7 @@ async function handleRegister() {
 </script>
 
 <template>
-    <div class="min-h-screen flex items-center justify-center bg-gray-900 px-4">
+    <div class="min-h-screen flex flex-col items-center justify-center bg-gray-900 px-4">
         <div class="flex flex-col items-center mb-6">
             <img src="/agatha_books_logo.svg" class="w-14 mb-3" />
             <h1 class="text-3xl font-bold text-white">Agatha</h1>
